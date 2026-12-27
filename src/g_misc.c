@@ -190,7 +190,9 @@ ThrowGib(edict_t *self, const char *gibname, int damage, gibtype_t type)
 		return;
 	}
 
-	gib = G_Spawn();
+	gib = G_SpawnOptional();
+	if (!gib)
+		return;
 
 	VectorScale(self->size, 0.5, size);
 	VectorAdd(self->absmin, size, origin);
@@ -367,7 +369,9 @@ void ThrowDebris (edict_t *self, char *modelname, float speed, vec3_t origin)
 		return;
 	}
 
-	chunk = G_Spawn();
+	chunk = G_SpawnOptional();
+	if (!chunk)
+		return;
 	VectorCopy(origin, chunk->s.origin);
 	gi.setmodel(chunk, modelname);
 	v[0] = 100 * crandom();

@@ -700,6 +700,7 @@ void G_SetMovedir(vec3_t angles, vec3_t movedir);
 
 void G_InitEdict(edict_t *e);
 edict_t *G_Spawn(void);
+edict_t *G_SpawnOptional (void);
 void G_FreeEdict(edict_t *ed);
 
 void G_TouchTriggers(edict_t *ent);
