@@ -171,7 +171,7 @@ vec3_t fireOffset[5] = {	{0,0,0},
 							{24,-5,0} };
 const int acDeactStart[] = { 0, 23, 23, 23, 23 };
 const int acDeactEnd[] = { 0, 31, 31, 31, 31 };
-const qboolean turretIdle[] = { false, false, true, true }; // collapse when idle?
+const qboolean turretIdle[] = { false, false, true, true, true }; // collapse when idle? (the slow laser as the fast one: it had none, and was read from past the end)
 
 // turret animations
 const int turretIdleStart = 0;

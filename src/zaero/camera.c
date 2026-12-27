@@ -61,7 +61,7 @@ zCam_Stop(struct edict_s *player)
 
 	// set the player view stuff...
 	player->movetype = MOVETYPE_WALK;
-	player->client->ps.gunindex = gi.modelindex(player->client->pers.weapon->view_model);
+	player->client->ps.gunindex = player->client->pers.weapon ? gi.modelindex(player->client->pers.weapon->view_model) : 0;	//(none after a death)
 
 	// if invisible, turn on model, etc
 	if(player->client->zCameraLocalEntity)
